@@ -1,0 +1,23 @@
+# Energy Transfer Example
+# Demonstrates how to transfer energy between energy cubes and machines
+
+name "Energy Manager"
+
+every 1 ticks do
+    -- Transfer energy from solar panel to energy cube
+    input forge_energy:: from solar_panel
+    output forge_energy:: to energy_cube
+    
+    -- Clear operation history
+    forget
+    
+    -- Transfer energy from energy cube to machines
+    input forge_energy:: from energy_cube
+    output forge_energy:: to each machine
+end
+
+# Key features demonstrated:
+# - forge_energy:: prefix for energy operations
+# - Energy collection from generators
+# - Energy distribution to multiple machines
+# - Using each for multiple targets

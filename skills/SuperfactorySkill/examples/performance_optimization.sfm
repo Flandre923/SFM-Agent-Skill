@@ -1,0 +1,29 @@
+# Performance Optimized SFM Script
+# Demonstrates high-performance item transportation techniques
+
+name "High Performance Transfer"
+
+# Use 20 ticks (1 second) interval for stability
+every 20 ticks do
+    -- Batch transfer: Move items from multiple sources
+    -- This minimizes the number of output operations
+    input from storage_chest1, storage_chest2, storage_chest3
+    
+    -- Use directional outputs for better performance
+    -- Combine multiple destinations in a single output command
+    output to each production_machine north side
+    
+    -- Clear operation history
+    forget
+    
+    -- Collect products efficiently
+    input from each production_machine south side
+    output to product_chest
+end
+
+# Key performance optimizations:
+# 1. Batch operations reduce the number of output commands
+# 2. Directional inputs/outputs improve processing speed
+# 3. Combining multiple sources/destinations minimizes overhead
+# 4. Using 20 ticks interval ensures stability
+# 5. Proper use of FORGET prevents operation conflicts

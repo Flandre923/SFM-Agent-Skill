@@ -1,0 +1,35 @@
+# Round Robin Example
+# Demonstrates how to use round robin functionality for balanced distribution
+
+name "Round Robin Distribution"
+
+-- Example 1: Basic round robin output
+every 20 ticks do
+    -- Distribute items one by one to different destinations
+    input from source_chest
+    output 64 to each destination ROUND ROBIN BY BLOCK
+    -- This will rotate between each block labeled "destination"
+end
+
+-- Example 2: Round robin input
+every 20 ticks do
+    -- Take items from storage chests in rotation
+    input from storage_a, storage_b ROUND ROBIN BY LABEL
+    output to processing
+    -- This will alternate between storage_a and storage_b
+end
+
+-- Example 3: Round robin with fluids
+every 20 ticks do
+    -- Distribute water to different machines
+    input fluid:: from water_tank
+    output 1000 fluid:: to each machine ROUND ROBIN BY BLOCK
+    -- This will send 1 bucket of water to one machine at a time
+end
+
+# Key features demonstrated:
+# - ROUND ROBIN BY BLOCK for block-based rotation
+# - ROUND ROBIN BY LABEL for label-based rotation
+# - Round robin for both input and output
+# - Round robin with different resource types
+# - Balanced distribution across multiple destinations

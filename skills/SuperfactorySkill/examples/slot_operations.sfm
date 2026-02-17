@@ -1,0 +1,51 @@
+# Slot Operations Example
+# Demonstrates how to target specific slots in inventories
+
+name "Slot Manager"
+
+-- Example 1: Basic slot operations
+every 20 ticks do
+    -- Take items from a specific slot
+    input from chest SLOT 5
+    -- Put items into a specific slot
+    output to chest SLOT 9
+end
+
+-- Example 2: Multiple slot operations
+every 20 ticks do
+    -- Take items from multiple specific slots
+    input from chest SLOTS 0, 1, 2
+    -- Put items into multiple specific slots
+    output to chest SLOTS 6, 7, 8
+end
+
+-- Example 3: AE2 Inscriber slot operations
+every 20 ticks do
+    -- Put silicon in slot 2 of inscribers
+    input "ae2:silicon" from silicon_chest
+    output to each inscriber SLOTS 2
+    
+    -- Put printed silicon in slot 1 of inscribers
+    input "ae2:printed_silicon" from printed_chest
+    output to each inscriber SLOTS 1
+    
+    -- Put redstone in slot 2 of last inscriber
+    input "minecraft:redstone" from redstone_chest
+    output to each last_inscriber SLOTS 2
+end
+
+-- Example 4: Slot operations with quantities
+every 20 ticks do
+    -- Take 16 items from slot 0
+    input 16 from chest SLOT 0
+    -- Put 8 items into slot 4
+    output 8 to chest SLOT 4
+end
+
+# Key features demonstrated:
+# - SLOT modifier for single slot operations
+# - SLOTS modifier for multiple slot operations
+# - Slot operations with specific items
+# - Slot operations with quantities
+# - Slot operations with AE2 Inscribers
+# - Targeting specific slots in multiple blocks

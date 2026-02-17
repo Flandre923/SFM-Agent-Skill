@@ -1,0 +1,24 @@
+# Furnace Automation Script
+# Automatically feeds furnaces with fuel and materials, collects results
+
+name "Furnace Manager"
+
+every 20 ticks do
+    -- Supply smelting materials
+    input from material_chest
+    output 8 to each furnace top side
+    
+    -- Clear operation history
+    forget
+    
+    -- Supply fuel
+    input from fuel_chest
+    output retain 1 to each furnace bottom side
+    
+    -- Clear operation history
+    forget
+    
+    -- Collect smelted items
+    input from each furnace bottom side
+    output to result_chest
+end

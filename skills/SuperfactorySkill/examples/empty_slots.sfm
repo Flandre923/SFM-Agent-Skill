@@ -1,0 +1,43 @@
+# Empty Slots Example
+# Demonstrates how to output items only to empty slots
+
+name "Empty Slots Manager"
+
+-- Example 1: Basic empty slots output
+every 20 ticks do
+    -- Only put items into empty slots in storage
+    input from mob_loot
+    output to EMPTY SLOTS IN storage_chest
+    -- This will only insert items into slots that are completely empty
+end
+
+-- Example 2: Empty slots with filtering
+every 20 ticks do
+    -- Only put ingots into empty slots
+    input *ingot* from source_chest
+    output to EMPTY SLOTS IN ingot_storage
+    -- This will filter for ingots and only put them in empty slots
+end
+
+-- Example 3: Empty slots with quantities
+every 20 ticks do
+    -- Put exactly 32 items into empty slots
+    input 32 from source_chest
+    output to EMPTY SLOTS IN limited_storage
+    -- This will place stacks of 32 items only in empty slots
+end
+
+-- Example 4: Condensing pass
+every 300 seconds do
+    -- Run a periodic condensing pass to stack items
+    input from storage_chest
+    output to storage_chest
+    -- This will stack items in the same chest
+end
+
+# Key features demonstrated:
+# - EMPTY SLOTS IN modifier for output
+# - Empty slots with item filtering
+# - Empty slots with quantity limits
+# - Periodic condensing passes
+# - Reducing lag by avoiding full slots

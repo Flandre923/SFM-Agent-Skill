@@ -1,0 +1,56 @@
+# Conditional Logic Example
+# Demonstrates how to use IF statements for conditional operations
+
+name "Conditional Manager"
+
+-- Example 1: Basic IF statement
+every 20 ticks do
+    -- Check if source has items
+    if source_chest has items
+        -- Transfer items if source has any
+        input from source_chest
+        output to destination_chest
+    end
+end
+
+-- Example 2: IF with specific item
+every 20 ticks do
+    -- Check if source has iron ingots
+    if source_chest has "minecraft:iron_ingot"
+        -- Transfer only iron ingots
+        input "minecraft:iron_ingot" from source_chest
+        output to iron_chest
+    end
+end
+
+-- Example 3: IF with quantity
+every 20 ticks do
+    -- Check if source has at least 64 items
+    if source_chest has 64 items
+        -- Transfer all items
+        input from source_chest
+        output to bulk_chest
+    end
+end
+
+-- Example 4: IF with multiple conditions
+every 20 ticks do
+    -- Check if both chests have items
+    if source_chest has items
+        if fuel_chest has items
+            -- Transfer materials and fuel
+            input from source_chest
+            output to furnace
+            
+            input from fuel_chest
+            output to furnace
+        end
+    end
+end
+
+# Key features demonstrated:
+# - Basic IF statements
+# - IF with specific item checks
+# - IF with quantity checks
+# - Nested IF statements
+# - Conditional operations based on inventory status

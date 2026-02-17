@@ -1,0 +1,58 @@
+# Complex Automation Example
+# Demonstrates a multi-step manufacturing process
+
+name "Advanced Factory Manager"
+
+-- Step 1: Raw materials to processing
+every 20 ticks do
+    -- Transfer ores to pulverizer
+    input *ore* from raw_chest
+    output to each pulverizer
+end
+
+-- Step 2: Processed materials to furnace
+every 20 ticks do
+    -- Transfer dusts to furnace
+    input *dust* from pulverizer
+    output to each furnace
+    
+    -- Supply fuel to furnace
+    input "minecraft:coal" from fuel_chest
+    output retain 1 to each furnace
+end
+
+-- Step 3: Smelted materials to crafting
+every 20 ticks do
+    -- Transfer ingots to crafting table
+    input *ingot* from furnace
+    output to crafting_table
+end
+
+-- Step 4: Crafted items to storage
+every 20 ticks do
+    -- Transfer tools to storage
+    input *pickaxe*, *axe*, *shovel* from crafting_table
+    output to tool_chest
+    
+    -- Transfer armor to storage
+    input *helmet*, *chestplate*, *leggings*, *boots* from crafting_table
+    output to armor_chest
+end
+
+-- Step 5: Energy management
+every 20 ticks do
+    -- Supply energy to all machines
+    input forge_energy:: from power_plant
+    output forge_energy:: to each pulverizer
+    output forge_energy:: to each furnace
+    output forge_energy:: to crafting_table
+end
+
+# Key features demonstrated:
+# - Multi-step manufacturing process
+# - Material flow through different processing stages
+# - Energy supply to multiple machines
+# - Item filtering at each stage
+# - Fuel management for furnaces
+# - Organized storage of finished products
+# - Multiple triggers working together

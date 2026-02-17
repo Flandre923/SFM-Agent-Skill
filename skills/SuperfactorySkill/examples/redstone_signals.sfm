@@ -1,0 +1,44 @@
+# Redstone Signals Example
+# Demonstrates how to use redstone signals to control SFM operations
+
+name "Redstone Controller"
+
+-- Example 1: Redstone pulse trigger
+every redstone pulse do
+    -- This will run every time a redstone pulse is received
+    input from source_chest
+    output to destination_chest
+end
+
+-- Example 2: Redstone level condition
+every 20 ticks do
+    -- Check the redstone signal strength on the manager
+    if redstone ge 2 then
+        -- If signal strength is at least 2
+        input from source_chest
+        output to active_chest
+    else
+        -- If signal strength is less than 2
+        input from standby_chest
+        output to destination_chest
+    end
+end
+
+-- Example 3: Redstone-controlled energy distribution
+every 20 ticks do
+    -- Only distribute energy when redstone signal is strong
+    if redstone gt 0 then
+        input forge_energy:: from power_plant
+        output forge_energy:: to active_machines
+    else
+        input forge_energy:: from power_plant
+        output forge_energy:: to storage_battery
+    end
+end
+
+# Key features demonstrated:
+# - REDSTONE PULSE trigger for pulse-based operations
+# - REDSTONE level checking for condition-based operations
+# - Redstone-controlled energy distribution
+# - Redstone as a resource type
+# - Conditional operations based on redstone signals

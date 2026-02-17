@@ -1,0 +1,47 @@
+# Advanced Filtering Example
+# Demonstrates various filtering techniques for items
+
+name "Advanced Filtering"
+
+-- Example 1: Regex filtering
+every 20 ticks do
+    -- Transfer items with "ingot" in their name
+    input *ingot* from source_chest
+    output to ingot_chest
+end
+
+-- Example 2: Tag filtering
+every 20 ticks do
+    -- Transfer items with the wool tag
+    input with #minecraft:wool from source_chest
+    output to wool_chest
+end
+
+-- Example 3: Exclusion filtering
+every 20 ticks do
+    -- Transfer everything except dirt
+    input except "minecraft:dirt" from source_chest
+    output to clean_chest
+end
+
+-- Example 4: Specific item filtering
+every 20 ticks do
+    -- Transfer only iron and gold ingots
+    input "minecraft:iron_ingot", "minecraft:gold_ingot" from source_chest
+    output to valuable_chest
+end
+
+-- Example 5: Quantity filtering
+every 20 ticks do
+    -- Transfer exactly 32 items
+    input 32 from source_chest
+    output to limited_chest
+end
+
+# Key features demonstrated:
+# - Regex filtering with *wildcards*
+# - Tag filtering with #tags
+# - Exclusion filtering with EXCEPT
+# - Multiple item filtering with commas
+# - Quantity filtering with numbers
+# - Multiple triggers in one program

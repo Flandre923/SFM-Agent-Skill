@@ -1,0 +1,10 @@
+# Simple Item Transfer Script
+# Moves items from one chest to another
+
+name "Simple Item Transfer"
+
+every 20 ticks do
+    -- Basic item movement
+    input from source_chest
+    output to destination_chest
+end

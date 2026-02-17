@@ -1,0 +1,74 @@
+# Timer Triggers Example
+# Demonstrates how to use different timer syntaxes for SFM operations
+
+name "Timer Manager"
+
+-- Example 1: Basic timer
+every 20 ticks do
+    -- This runs every 20 ticks (1 second)
+    input from source_chest
+    output to destination_chest
+end
+
+-- Example 2: Timer with offset
+every 20 plus 1 ticks do
+    -- This runs every 20 ticks with a 1 tick offset
+    -- Useful for staggering operations
+    input from source_chest
+    output to destination_chest
+end
+
+-- Example 3: Global timer
+every 20 global ticks do
+    -- This uses the world clock instead of manager internal clock
+    -- All managers with this will sync up
+    input from source_chest
+    output to destination_chest
+end
+
+-- Example 4: Global timer with offset
+every 20 global plus 5 ticks do
+    -- This uses the world clock with an offset
+    input from source_chest
+    output to destination_chest
+end
+
+-- Example 5: Shorthand notation
+every 20+1 ticks do
+    -- Shorthand for 20 plus 1
+    input from source_chest
+    output to destination_chest
+end
+
+-- Example 6: Global shorthand notation
+every 20g+5 ticks do
+    -- Shorthand for 20 global plus 5
+    input from source_chest
+    output to destination_chest
+end
+
+-- Example 7: Seconds notation
+every 5 seconds do
+    -- This runs every 5 seconds
+    -- Convenient for longer intervals
+    input from source_chest
+    output to destination_chest
+end
+
+-- Example 8: Every tick (energy only)
+every tick do
+    -- This runs every tick
+    -- Only recommended for energy transfer
+    input forge_energy:: from power_plant
+    output forge_energy:: to energy_hungry_machine
+end
+
+# Key features demonstrated:
+# - Basic tick-based timers
+# - Timers with offsets
+# - Global timers (world clock)
+# - Global timers with offsets
+# - Shorthand timer notation
+# - Seconds-based timers
+# - Every tick timers (for energy)
+# - Staggering operations with offsets

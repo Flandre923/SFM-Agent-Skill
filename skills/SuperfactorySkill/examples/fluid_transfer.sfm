@@ -1,0 +1,23 @@
+# Fluid Transfer Example
+# Demonstrates how to transfer fluids between tanks and machines
+
+name "Fluid Transfer"
+
+every 20 ticks do
+    -- Transfer water from tank to generator
+    input fluid:: from water_tank
+    output fluid:: to generator
+    
+    -- Clear operation history
+    forget
+    
+    -- Transfer oil from storage to refinery
+    input fluid:: from oil_tank
+    output fluid:: to refinery
+end
+
+# Key features demonstrated:
+# - fluid:: prefix for fluid operations
+# - Basic fluid transfer between tanks
+# - Fluid supply to machines
+# - Using FORGET to separate operations

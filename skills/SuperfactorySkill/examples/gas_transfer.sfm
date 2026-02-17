@@ -1,0 +1,31 @@
+# Gas Transfer Example
+# Demonstrates how to transfer gases between tanks and machines
+
+name "Gas Manager"
+
+every 20 ticks do
+    -- Transfer hydrogen from electrolyzer to storage
+    input gas:: from electrolyzer
+    output gas:: to hydrogen_tank
+    
+    -- Clear operation history
+    forget
+    
+    -- Transfer hydrogen from storage to reactor
+    input gas:: from hydrogen_tank
+    output gas:: to fusion_reactor
+    
+    -- Clear operation history
+    forget
+    
+    -- Transfer oxygen from electrolyzer to storage
+    input gas:: from oxygen_collector
+    output gas:: to oxygen_tank
+end
+
+# Key features demonstrated:
+# - gas:: prefix for gas operations
+# - Gas collection from producers
+# - Gas storage and distribution
+# - Multiple gas types management
+# - Using FORGET between different gas operations
